@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>全能文档阅读工作台</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>全能文档阅读工作台</h1>
+        <p class="subtitle">PDF / Office / 60+ 文本 · QQ 合并转发解包 · 视觉公式与光路图识别</p>
+      </div>
+      <div class="actions">
+        <label class="btn primary upload-label">
+          上传文档
+          <input id="file-upload" type="file" hidden />
+        </label>
+        <button id="btn-cleanup" class="btn">清理过期缓存</button>
+        <button id="btn-refresh" class="btn">刷新</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card"><span class="label">已收录文档</span><strong id="stat-total">--</strong></div>
+      <div class="stat-card"><span class="label">就绪 / 不可下载</span><strong id="stat-ready">--</strong></div>
+      <div class="stat-card"><span class="label">缓存页数</span><strong id="stat-pages">--</strong></div>
+      <div class="stat-card"><span class="label">磁盘占用</span><strong id="stat-disk">--</strong></div>
+      <div class="stat-card"><span class="label">视觉模式</span><strong id="stat-vision">--</strong></div>
+    </section>
+
+    <section class="search-bar">
+      <input id="search-input" type="text" placeholder="跨文档检索关键词（例如：全息术、角谱理论、傅里叶变换）..." />
+      <button id="btn-search" class="btn primary">跨文档搜索</button>
+    </section>
+    <section id="search-results" class="panel hidden"></section>
+
+    <main class="workspace">
+      <aside class="panel list-panel">
+        <div class="panel-head">
+          <h2>文档书架</h2>
+          <span id="doc-count" class="badge">0</span>
+        </div>
+        <div id="doc-list" class="doc-list"></div>
+      </aside>
+
+      <section class="panel viewer-panel">
+        <div id="viewer-empty" class="empty">请从左侧选择一份文档查看目录、正文或触发视觉公式识别。</div>
+        <div id="viewer-body" class="hidden">
+          <div class="viewer-head">
+            <div>
+              <h2 id="v-title"></h2>
+              <p id="v-meta" class="muted"></p>
+            </div>
+            <div class="pager">
+              <button id="btn-prev" class="btn">上一页</button>
+              <span id="v-page-indicator">1 / 1</span>
+              <button id="btn-next" class="btn">下一页</button>
+              <button id="btn-vision" class="btn primary">视觉识图/公式</button>
+              <button id="btn-delete" class="btn danger">删除</button>
+            </div>
+          </div>
+
+          <div class="viewer-tabs">
+            <button class="tab active" data-tab="text">结构化正文</button>
+            <button class="tab" data-tab="vision">视觉 LaTeX 解析</button>
+            <button class="tab" data-tab="preview">PDF 页面图像</button>
+            <button class="tab" data-tab="outline">目录大纲</button>
+          </div>
+
+          <div id="pane-text" class="pane active"><pre id="v-text" class="code-box"></pre></div>
+          <div id="pane-vision" class="pane"><pre id="v-vision" class="code-box">尚未执行视觉识别，点击右上角「视觉识图/公式」即可调用 VLM 解析本页公式与图表。</pre></div>
+          <div id="pane-preview" class="pane"><img id="v-img" class="page-img hidden" alt="PDF 页面预览" /><p id="v-img-empty" class="muted">仅 PDF 文档支持页面图像预览。</p></div>
+          <div id="pane-outline" class="pane"><div id="v-outline" class="outline-list"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

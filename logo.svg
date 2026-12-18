@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="doc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <!-- 背景叠放文档卡片（象征合并转发多文档解包） -->
+  <rect x="92" y="106" width="244" height="312" rx="26" fill="#334155" fill-opacity="0.45" transform="rotate(-6 214 262)"/>
+  <rect x="116" y="96" width="248" height="316" rx="26" fill="#475569" fill-opacity="0.55" transform="rotate(-2 240 254)"/>
+  <!-- 主文档页 -->
+  <path d="M148 92 H308 L380 164 V392 A26 26 0 0 1 354 418 H148 A26 26 0 0 1 122 392 V118 A26 26 0 0 1 148 92 Z" fill="url(#doc)"/>
+  <!-- 折角 -->
+  <path d="M308 92 V146 A18 18 0 0 0 326 164 H380 Z" fill="#93c5fd"/>
+  <!-- 文档内容线条与公式符号 -->
+  <rect x="160" y="148" width="112" height="16" rx="8" fill="url(#accent)"/>
+  <rect x="160" y="188" width="180" height="12" rx="6" fill="#94a3b8"/>
+  <rect x="160" y="216" width="150" height="12" rx="6" fill="#94a3b8"/>
+  <rect x="160" y="244" width="170" height="12" rx="6" fill="#cbd5e1"/>
+  <!-- 数学/光学曲线示意框 -->
+  <rect x="160" y="276" width="180" height="86" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="3"/>
+  <path d="M178 338 C206 290, 238 352, 268 308 C290 278, 308 328, 326 296" fill="none" stroke="url(#accent)" stroke-width="7" stroke-linecap="round"/>
+  <!-- 视觉扫描放大镜（象征 VLM 看图/公式识别） -->
+  <g filter="url(#glow)">
+    <circle cx="348" cy="348" r="64" fill="#0f172a" fill-opacity="0.88" stroke="url(#lens)" stroke-width="14"/>
+    <path d="M322 348 C334 328, 362 328, 374 348 C362 368, 334 368, 322 348 Z" fill="none" stroke="#38bdf8" stroke-width="6"/>
+    <circle cx="348" cy="348" r="10" fill="#f59e0b"/>
+    <line x1="396" y1="396" x2="436" y2="436" stroke="url(#lens)" stroke-width="18" stroke-linecap="round"/>
+  </g>
+</svg>

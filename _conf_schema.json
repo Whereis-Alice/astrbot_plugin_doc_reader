@@ -1,0 +1,94 @@
+{
+  "private_auto_ingest": {
+    "description": "私聊自动静默入库",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后，私聊中发来的文档或包含文档的合并转发会自动下载并建立索引，无需 @ 或指令，后续提问直接可用。"
+  },
+  "group_require_at_or_reply": {
+    "description": "群聊仅在 @ 或引用时触发下载",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后，群聊中只有 @ 机器人、使用唤醒前缀、或引用回复带文档/合并转发的消息时才下载入库，避免刷盘。"
+  },
+  "ingest_notify_mode": {
+    "description": "入库回执提示模式",
+    "type": "string",
+    "default": "silent_private",
+    "options": ["silent_private", "always", "never"],
+    "hint": "silent_private：私聊静默入库（除非解析失败或有不可用文件提示），群聊触发时给简短回执；always：总是回执；never：完全静默。"
+  },
+  "vision_mode": {
+    "description": "PDF 视觉看图/公式模式",
+    "type": "string",
+    "default": "vlm_provider",
+    "options": ["vlm_provider", "native_multimodal"],
+    "hint": "vlm_provider（默认）：插件内调用指定视觉模型 Provider 将页面转为带 LaTeX 公式的 Markdown 再返回给主 LLM；native_multimodal：渲染页面 PNG 并返回图片路径/多模态结果供主 LLM 直接查看。"
+  },
+  "vision_provider_id": {
+    "description": "视觉模型 Provider ID",
+    "type": "string",
+    "default": "",
+    "hint": "在 vlm_provider 模式下使用的 AstrBot Provider ID；留空则自动使用当前会话的默认 LLM Provider。"
+  },
+  "vision_render_dpi": {
+    "description": "PDF 页面渲染 DPI",
+    "type": "int",
+    "default": 160,
+    "hint": "视觉识别时将 PDF 页面渲染为 PNG 的分辨率（建议 140~220，过高会增大图片体积）。"
+  },
+  "vision_prompt": {
+    "description": "视觉模型公式/图表解析提示词",
+    "type": "text",
+    "default": "请精确提取这页文档的全部内容并输出为结构化 Markdown。所有数学公式必须使用规范的 LaTeX 语法（行内用 $...$，独立公式用 $$...$$）；如果页面包含示意图、光路图、坐标系、表格或流程图，请用清晰的中文描述其结构、标注和物理/数学含义；不要遗漏页眉标题或关键符号。",
+    "hint": "vlm_provider 模式下发送给视觉模型的系统提示词。"
+  },
+  "max_file_size_mb": {
+    "description": "单文件最大体积 (MB)",
+    "type": "int",
+    "default": 40,
+    "hint": "超过此体积的单个文件将跳过下载。"
+  },
+  "max_cache_size_mb": {
+    "description": "本地缓存总容量上限 (MB)",
+    "type": "int",
+    "default": 500,
+    "hint": "超过容量上限时按最近最少使用 (LRU) 自动清理最旧的文档缓存。"
+  },
+  "cache_ttl_days": {
+    "description": "文档缓存保留天数",
+    "type": "int",
+    "default": 30,
+    "hint": "超过指定天数未访问的文档将在维护时自动清理，彻底突破 QQ 13 天过期限制。"
+  },
+  "max_forward_depth": {
+    "description": "合并转发最大递归展开层数",
+    "type": "int",
+    "default": 4,
+    "hint": "防止恶意多层嵌套合并转发导致无限递归。"
+  },
+  "max_chars_per_read": {
+    "description": "单次工具读取最大字符数",
+    "type": "int",
+    "default": 12000,
+    "hint": "控制 doc_read 单次返回给 LLM 的最大字符长度，避免撑爆上下文窗口。"
+  },
+  "auto_inject_bookshelf": {
+    "description": "自动向 LLM 注入当前会话文档书架清单",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后，在 LLM 请求前自动注入轻量级文档列表（编号、文件名、页数、状态），让 AI 知道可以按需调用文档工具。"
+  },
+  "group_whitelist": {
+    "description": "群聊白名单（留空不限制）",
+    "type": "list",
+    "default": [],
+    "hint": "填写允许使用本插件的群号列表；留空表示所有群均可用。"
+  },
+  "group_blacklist": {
+    "description": "群聊黑名单",
+    "type": "list",
+    "default": [],
+    "hint": "填写禁用本插件的群号列表。"
+  }
+}
