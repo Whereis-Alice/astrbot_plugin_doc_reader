@@ -14,9 +14,9 @@
   "ingest_notify_mode": {
     "description": "入库回执提示模式",
     "type": "string",
-    "default": "silent_private",
-    "options": ["silent_private", "always", "never"],
-    "hint": "silent_private：私聊静默入库（除非解析失败或有不可用文件提示），群聊触发时给简短回执；always：总是回执；never：完全静默。"
+    "default": "never",
+    "options": ["never", "silent_private", "always"],
+    "hint": "never（默认）：完全静默入库，不发额外确认消息，由 AI 自然回答；silent_private：私聊静默、群聊给简短回执；always：总是回执。"
   },
   "vision_mode": {
     "description": "PDF 视觉看图/公式模式",
@@ -26,10 +26,11 @@
     "hint": "vlm_provider（默认）：插件内调用指定视觉模型 Provider 将页面转为带 LaTeX 公式的 Markdown 再返回给主 LLM；native_multimodal：渲染页面 PNG 并返回图片路径/多模态结果供主 LLM 直接查看。"
   },
   "vision_provider_id": {
-    "description": "视觉模型 Provider ID",
+    "description": "视觉模型 Provider",
     "type": "string",
+    "_special": "select_provider",
     "default": "",
-    "hint": "在 vlm_provider 模式下使用的 AstrBot Provider ID；留空则自动使用当前会话的默认 LLM Provider。"
+    "hint": "在 vlm_provider 模式下使用的视觉模型（可直接下拉选择 AstrBot 已配置的模型，留空则自动使用当前会话的默认 LLM）。"
   },
   "vision_render_dpi": {
     "description": "PDF 页面渲染 DPI",

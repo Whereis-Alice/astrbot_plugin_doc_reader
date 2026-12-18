@@ -124,7 +124,7 @@ class DocReaderPlugin(Star):
         if not summary.has_any:
             return
 
-        notify_mode = str(self.config.get("ingest_notify_mode", "silent_private") or "silent_private")
+        notify_mode = str(self.config.get("ingest_notify_mode", "never") or "never")
         should_notify = (
             notify_mode == "always"
             or (notify_mode == "silent_private" and (is_group or bool(summary.unavailable) or bool(summary.errors)))

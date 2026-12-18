@@ -78,7 +78,7 @@ cd /path/to/AstrBot/data/plugins
 git clone https://github.com/Whereis-Alice/astrbot_plugin_doc_reader.git
 ```
 
-安装完成后重启 AstrBot（若之前安装过基础文本读取插件如 `astrbot_plugin_filereader`，建议将其卸载以避免重复处理文件）。
+安装完成后在 AstrBot 插件管理中**重载插件**即可生效，无需重启 AstrBot（若之前安装过基础文本读取插件如 `astrbot_plugin_filereader`，建议将其卸载以避免重复处理文件）。
 
 ---
 
@@ -90,9 +90,9 @@ git clone https://github.com/Whereis-Alice/astrbot_plugin_doc_reader.git
 | --- | --- | --- |
 | `private_auto_ingest` | `true` | 私聊收到文档或合并转发时自动静默下载入库 |
 | `group_require_at_or_reply` | `true` | 群聊仅在 `@` 机器人、唤醒词或引用回复时触发下载 |
-| `ingest_notify_mode` | `silent_private` | 入库回执模式：`silent_private` / `always` / `never` |
+| `ingest_notify_mode` | `never` | 入库回执模式：`never`（默认完全静默，由 AI 自然回答）/ `silent_private` / `always` |
 | `vision_mode` | `vlm_provider` | 视觉识别模式：`vlm_provider`（转 LaTeX Markdown）或 `native_multimodal` |
-| `vision_provider_id` | `""` | 指定视觉模型 Provider ID，留空则使用当前会话默认模型 |
+| `vision_provider_id` | `""` | 指定视觉模型（支持在配置页直接下拉选择 AstrBot 已配置的模型），留空则使用当前会话默认模型 |
 | `vision_render_dpi` | `160` | PDF 页面渲染分辨率（建议 140~220） |
 | `max_file_size_mb` | `40` | 单文件最大下载体积（MB） |
 | `max_cache_size_mb` | `500` | 本地文档缓存总容量上限（MB），超限按 LRU 自动清理 |
