@@ -17,7 +17,10 @@ from .vision import VisionService
 
 
 def _session_id_from_context(context: Any) -> str | None:
-    event = getattr(context, "event", None)
+    inner = getattr(context, "context", None)
+    event = getattr(inner, "event", None) if inner is not None else None
+    if event is None:
+        event = getattr(context, "event", None)
     if event is not None:
         umo = getattr(event, "unified_msg_origin", None)
         if umo:

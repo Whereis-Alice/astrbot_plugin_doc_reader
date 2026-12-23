@@ -85,9 +85,9 @@ class DocReaderPlugin(Star):
 
         logger.info(f"[{PLUGIN_NAME}] 已启动，数据目录: {data_dir}")
 
-    @filter.event_message_type(filter.EventMessageType.ALL)
+    @filter.event_message_type(filter.EventMessageType.ALL, priority=100)
     async def on_any_message(self, event: AstrMessageEvent):
-        """监听所有消息，按私聊静默/群聊按需策略捕获文档与合并转发。"""
+        """监听所有消息，按私聊静默/群聊按需策略捕获文档与合并转发（高优先级，先于防抖插件执行）。"""
         is_group = _is_group_event(event)
         group_id = str(getattr(event, "get_group_id", lambda: "")() or "")
 
@@ -107,12 +107,21 @@ class DocReaderPlugin(Star):
 
         session_id = str(event.unified_msg_origin)
         max_mb = int(self.config.get("max_file_size_mb", 40) or 40)
+        logger.info(
+            f"[{PLUGIN_NAME}] 捕获到 {len(discovered)} 个候选文档 (session={session_id}, "
+            f"files={[d.filename for d in discovered[:5]]})"
+        )
         summary = await ingest_discovered_files(
             store=self.store,
             event=event,
             session_id=session_id,
             discovered=discovered,
             max_file_size_mb=max_mb,
+        )
+        logger.info(
+            f"[{PLUGIN_NAME}] 入库完成 (session={session_id}): "
+            f"成功={len(summary.ingested)}, 不可下载={len(summary.unavailable)}, "
+            f"超限={len(summary.skipped_too_large)}, 失败={len(summary.errors)}"
         )
 
         # 执行缓存容量与 TTL 维护
@@ -154,10 +163,34 @@ class DocReaderPlugin(Star):
 
     @filter.on_llm_request()
     async def on_llm_request(self, event: AstrMessageEvent, req: ProviderRequest) -> None:
-        """在 LLM 请求前自动注入轻量级文档书架清单，提示 Agent 按需调用文档工具。"""
+        """在 LLM 请求前兜底捕获当前事件里的文档，并自动注入轻量级文档书架清单。"""
+        # 兜底：若防抖插件合并重放了消息导致 on_any_message 未捕获，此处再补一次入库
+        is_group = _is_group_event(event)
+        group_id = str(getattr(event, "get_group_id", lambda: "")() or "")
+        can_ingest = (
+            (_is_group_allowed(group_id, self.config) and (not self.config.get("group_require_at_or_reply", True) or _is_triggered_in_group(event)))
+            if is_group
+            else bool(self.config.get("private_auto_ingest", True))
+        )
+        session_id = str(event.unified_msg_origin)
+        if can_ingest:
+            try:
+                max_depth = int(self.config.get("max_forward_depth", 4) or 4)
+                discovered = await collect_files_from_event(event, max_forward_depth=max_depth)
+                if discovered:
+                    max_mb = int(self.config.get("max_file_size_mb", 40) or 40)
+                    await ingest_discovered_files(
+                        store=self.store,
+                        event=event,
+                        session_id=session_id,
+                        discovered=discovered,
+                        max_file_size_mb=max_mb,
+                    )
+            except Exception as exc:
+                logger.warning(f"[{PLUGIN_NAME}] on_llm_request 兜底入库失败: {exc}")
+
         if not self.config.get("auto_inject_bookshelf", True):
             return
-        session_id = str(event.unified_msg_origin)
         docs = self.store.list_documents(session_id=session_id, limit=15)
         if not docs:
             return
