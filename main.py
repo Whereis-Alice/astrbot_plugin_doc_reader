@@ -58,7 +58,7 @@ def _is_triggered_in_group(event: AstrMessageEvent) -> bool:
     PLUGIN_NAME,
     "Whereis-Alice",
     "全能文档阅读助手（PDF/Office/60+文本、合并转发解包、视觉公式识别、WebUI 管理）",
-    "1.0.2",
+    "1.0.3",
     "https://github.com/Whereis-Alice/astrbot_plugin_doc_reader",
 )
 class DocReaderPlugin(Star):
@@ -196,18 +196,16 @@ class DocReaderPlugin(Star):
             return
         bookshelf = build_bookshelf_summary(docs)
         injection = (
-            "\n\n[文档阅读助手上下文 — 重要]\n"
-            "你已经具备完整的本地文档阅读能力（支持私聊与群聊直接文件、引用文件及合并转发），"
-            "以下文档已由插件成功下载到本地并建立索引，**严禁回复「QQ私聊传文件看不到正文」「无法读取文件」等旧认知**！\n"
+            "\n\n[本地文档书架]\n"
+            "以下文档已自动接收并解析到本地，你可以直接阅读和使用：\n"
             f"{bookshelf}\n"
-            "强制执行规则：\n"
-            "1. 当用户发送或询问上述状态为「就绪」的文档时，必须立刻调用 `doc_outline`、`doc_read` 或 `doc_search` 读取真实内容后再回答。\n"
-            "2. 若某页含数学公式、光路图、示意图或为扫描页，请调用 `doc_vision_read` 进行高清视觉识别。\n"
-            "3. 仅当文档状态明确标注为「不可下载」时，才告知用户无法下载的原因并建议单独转发或通过 WebUI 上传。"
+            "需要查看目录、正文或检索内容时，直接调用 `doc_outline`、`doc_read`、`doc_search`；"
+            "遇到公式、图表或扫描页时，调用 `doc_vision_read` 识图。"
+            "若某份文档标注为「不可下载」，如实说明原因即可。"
         )
         req.system_prompt = (req.system_prompt or "") + injection
         if not (req.prompt or "").strip() and docs and docs[0].status == "ready":
-            req.prompt = f"（用户刚发送了文档《{docs[0].filename}》[{docs[0].doc_id}]，已下载就绪，请调用 doc_outline 或 doc_read 查看其内容并回应用户）"
+            req.prompt = f"（用户发送了文档《{docs[0].filename}》[{docs[0].doc_id}]，已就绪可直接读取）"
 
     @filter.command_group("doc")
     def doc_group(self):
