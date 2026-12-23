@@ -8,7 +8,7 @@ desc: |
   - 视觉看图/公式：支持双模式（默认调用指定 VLM Provider 转 LaTeX Markdown，或原生多模态直传图片），攻克理工科公式、光路图与扫描件。
   - 跨文档书架：按会话持久化缓存（突破 QQ 13 天过期限制），提供 doc_list / doc_outline / doc_read / doc_search / doc_vision_read 工具集。
   - Dashboard WebUI：内置可视化文档书架管理、页面预览、视觉识别测试与缓存清理面板。
-version: v1.0.1
+version: v1.0.2
 author: Whereis-Alice
 repo: https://github.com/Whereis-Alice/astrbot_plugin_doc_reader
 astrbot_version: ">=4.16,<5"

@@ -225,11 +225,11 @@ async def collect_files_from_event(
     if chain:
         await _walk_chain(chain, "direct", 0)
 
-    # 补充检查原始 OneBot message，防止适配器遗漏 file_id / forward
+    # 补充检查原始 OneBot message，仅当消息链未提取到任何文件且无 forward 时作为兜底
     raw_msg = getattr(msg_obj, "raw_message", None) if msg_obj is not None else None
     if isinstance(raw_msg, dict) and isinstance(raw_msg.get("message"), list):
         has_forward_in_chain = any(seg.__class__.__name__.lower() == "forward" for seg in (chain or []))
-        if not has_forward_in_chain:
+        if not results and not has_forward_in_chain:
             await _walk_onebot_segments(
                 raw_msg["message"],
                 source_type="direct",
@@ -239,11 +239,11 @@ async def collect_files_from_event(
                 depth=0,
             )
 
-    # 按 (filename, file_id, url) 去重
+    # 按 (filename, url or file_id) 去重
     deduped: list[DiscoveredFile] = []
-    seen: set[tuple[str, str, str]] = set()
+    seen: set[tuple[str, str]] = set()
     for item in results:
-        key = (item.filename, item.file_id, item.url)
+        key = (item.filename, item.url or item.file_id)
         if key not in seen:
             seen.add(key)
             deduped.append(item)
