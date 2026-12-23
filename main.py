@@ -58,7 +58,7 @@ def _is_triggered_in_group(event: AstrMessageEvent) -> bool:
     PLUGIN_NAME,
     "Whereis-Alice",
     "全能文档阅读助手（PDF/Office/60+文本、合并转发解包、视觉公式识别、WebUI 管理）",
-    "1.0.0",
+    "1.0.1",
     "https://github.com/Whereis-Alice/astrbot_plugin_doc_reader",
 )
 class DocReaderPlugin(Star):
